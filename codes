@@ -1,0 +1,12 @@
+import os, shutil
+
+def organize(folder="."):
+    for file in os.listdir(folder):
+        if os.path.isfile(file):
+            ext = file.split(".")[-1]
+            os.makedirs(ext, exist_ok=True)
+            shutil.move(file, f"{ext}/{file}")
+
+if __name__ == "__main__":
+    organize()
+    print("Files organized by extension!")
